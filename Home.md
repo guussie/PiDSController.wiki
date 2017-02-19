@@ -8,7 +8,7 @@ Hardware: preferably a Raspberry Pi 3 with a wired ethernet connection
 An iPhone of Android device to control the Raspberry Pi
 Steps:
 
-# 1. Install Debian light
+### 1. Install Debian light
 # 2. Install Particle Firmware for Raspberry Pi
 # 3. Create an account at www.particle.io
 # 4. Set up the Particle firmware on the Raspberry Pi according to instructions on www.particle.io
