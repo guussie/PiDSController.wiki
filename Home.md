@@ -15,39 +15,60 @@ Steps:
 7) Open the web IDE on www.particle.io and select your device
 8) Paste the following software into the IDE
 
-`#include "Particle.h"`
+    #include "Particle.h"
+    
+    int dsOn(String command)
+    {
+            Process proc = Process::run("curl http://localhost:80/myapp/mediaplayer/setStandbyMode?value=false");
+            proc.wait();
+            return 0;
+    }
+    
+    int dsOff(String command)
+    {
+            Process proc = Process::run("curl http://localhost:80/myapp/mediaplayer/setStandbyMode?value=true");
+            proc.wait();
+            return 0;
+    }
+    
+    // Note there is a 12 character limit on a function name
+    
+    void setup()
+    {
+            Particle.function("DSon",dsOn);
+            Particle.function("DSoff",dsOff);
+            Particle.function("ALLoff",Alloff);
+    }
+    
+    void loop()
+    {
+            delay(50);
+            // Nothing to do here
+    }
+    
+    int Alloff(String command)
+    {
+            Process proc = Process::run("bash /home/pi/alloff.sh");
+            proc.wait();
+            return 0;
+    }
 
-`int dsOn(String command)`
-`{`
-        `Process proc = Process::run("curl http://localhost:80/myapp/mediaplayer/setStandbyMode?value=false");`
-        `proc.wait();`
-        `return 0;`
-`}`
+ssh into your Raspberry Pi and create the following script:
 
-`int dsOff(String command)`
-`{`
-        `Process proc = Process::run("curl http://localhost:80/myapp/mediaplayer/setStandbyMode?value=true");`
-        `proc.wait();`
-        `return 0;`
-`}`
+    sudo nano alloff.sh
 
-`// Note there is a 12 character limit on a function name`
+Paste the following code and save the file:
 
-`void setup()`
-`{`
-        `Particle.function("DSon",dsOn);`
-        `Particle.function("DSoff",dsOff);`
-`}`
+    #!/bin/bash
+    #: Switch off all DS players
+    
+    curl http://ds.local:80/myapp/mediaplayer/setStandbyMode?value=true
 
-`void loop()`
-`{`
-        `delay(50);`
-        `// Nothing to do here`
-`}`
+Make the file executable:
 
-`int Alloff(String command)`
-`{`
-        `Process proc = Process::run("bash /home/pi/alloff.sh");`
-        `proc.wait();`
-        `return 0;`
-`}`
+    sudo chown +x alloff.sh
+
+Change the name of the player appropriately. It can be a local player or another player on your network.
+
+You can add additional players by adding other "curl" lines.
+
