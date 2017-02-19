@@ -9,13 +9,13 @@ An iPhone of Android device to control the Raspberry Pi
 Steps:
 
 ### 1. Install Debian light
-# 2. Install Particle Firmware for Raspberry Pi
-# 3. Create an account at www.particle.io
-# 4. Set up the Particle firmware on the Raspberry Pi according to instructions on www.particle.io
-# 5. Install the Particle software on your iPhone or Android device. Log in with your Particle account
-# 6. Make sure your Particle Raspberry Pi is visible on your phone 
-# 7. Open the web IDE on www.particle.io and select your device
-# 8. Paste the following software into the IDE
+### 2. Install Particle Firmware for Raspberry Pi
+### 3. Create an account at www.particle.io
+### 4. Set up the Particle firmware on the Raspberry Pi according to instructions on www.particle.io
+### 5. Install the Particle software on your iPhone or Android device. Log in with your Particle account
+### 6. Make sure your Particle Raspberry Pi is visible on your phone 
+### 7. Open the web IDE on www.particle.io and select your device
+### 8. Paste the following software into the IDE
 
     #include "Particle.h"
     
