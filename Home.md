@@ -1,6 +1,8 @@
 Welcome to the PiDSController wiki!
 
-This controller will allow you to control DS players, specifically the openHome java player, from the web and link it to IFTTT.
+This controller will allow you to control the openHome java DS player, from the web and link it to IFTTT.
+
+**Support for Linn DS players will be added later.**
 
 Hardware: preferably a Raspberry Pi 3 with a wired ethernet connection
 An iPhone of Android device to control the Raspberry Pi
@@ -53,6 +55,8 @@ Steps:
             return 0;
     }
 
+You can add additional players by simply adding additional functions in the above file. Make sure you understand the rules for programming the Particle Firmware. If your code does not compile, refer to the Particle web site. No support will be given in this Wiki.
+
 ssh into your Raspberry Pi and create the following script:
 
     sudo nano alloff.sh
@@ -71,4 +75,3 @@ Make the file executable:
 Change the name of the player appropriately. It can be a local player or another player on your network.
 
 You can add additional players by adding other "curl" lines.
-
