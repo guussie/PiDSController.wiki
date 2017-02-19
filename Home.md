@@ -1,0 +1,53 @@
+Welcome to the PiDSController wiki!
+
+This controller will allow you to control DS players, specifically the openHome java player, from the web and link it to IFTTT.
+
+Hardware: preferably a Raspberry Pi 3 with a wired ethernet connection
+An iPhone of Android device to control the Raspberry Pi
+Steps:
+
+1) Install Debian light
+2) Install Particle Firmware for Raspberry Pi
+3) Create an account at www.particle.io
+4) Set up the Particle firmware on the Raspberry Pi according to instructions on www.particle.io
+5) Install the Particle software on your iPhone or Android device. Log in with your Particle account
+6) Make sure your Particle Raspberry Pi is visible on your phone 
+7) Open the web IDE on www.particle.io and select your device
+8) Paste the following software into the IDE
+
+`#include "Particle.h"`
+
+`int dsOn(String command)`
+`{`
+        `Process proc = Process::run("curl http://localhost:80/myapp/mediaplayer/setStandbyMode?value=false");`
+        `proc.wait();`
+        `return 0;`
+`}`
+
+`int dsOff(String command)`
+`{`
+        `Process proc = Process::run("curl http://localhost:80/myapp/mediaplayer/setStandbyMode?value=true");`
+        `proc.wait();`
+        `return 0;`
+`}`
+
+`// Note there is a 12 character limit on a function name`
+
+`void setup()`
+`{`
+        `Particle.function("DSon",dsOn);`
+        `Particle.function("DSoff",dsOff);`
+`}`
+
+`void loop()`
+`{`
+        `delay(50);`
+        `// Nothing to do here`
+`}`
+
+`int Alloff(String command)`
+`{`
+        `Process proc = Process::run("bash /home/pi/alloff.sh");`
+        `proc.wait();`
+        `return 0;`
+`}`
