@@ -75,3 +75,10 @@ Make the file executable:
 Change the name of the player appropriately. It can be a local player or another player on your network.
 
 You can add additional players by adding other "curl" lines.
+
+### 9. Use IFTTT to control your players
+
+Since Particle supports IFTTT, you can now automate the operation of your players. You can use the Life360 Channel to switch off all players when the last member of the family leaves the house. You will never have to worry about leaving your equipment on when you are not at home.
+
+You van also clears an IFTTT Button that will make all players sleep.
+ 
