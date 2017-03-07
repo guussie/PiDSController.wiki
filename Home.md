@@ -57,7 +57,19 @@ Steps:
 
 You can add additional players by simply adding additional functions in the above file. Make sure you understand the rules for programming the Particle Firmware. If your code does not compile, refer to the Particle web site. No support will be given in this Wiki.
 
-ssh into your Raspberry Pi and create the following script:
+###9. ssh into your Raspberry Pi and perform the following steps
+
+Install some software:
+
+    sudo apt-get install gupnp-tools
+
+Run the following application and find the UUID of your DS:
+
+   gossip-discover
+
+Copy the UUID and use it in the following step instead of <uuid>
+
+Create the following script:
 
     sudo nano alloff.sh
 
@@ -65,18 +77,47 @@ Paste the following code and save the file:
 
     #!/bin/bash
     #: Switch off all DS players
+    SCRIPTS=/home/pi
+    UUID=uuid:<uuid>
+    DS=`${SCRIPTS}/discover.sh ${UUID}`
     
-    curl http://ds.local:80/myapp/mediaplayer/setStandbyMode?value=true
+    curl -m 4 http://ds.local:80/myapp/mediaplayer/setStandbyMode?value=true
 
+    ${SCRIPTS}/dssleep ${DS}
+    
 Make the file executable:
 
-    sudo chown +x alloff.sh
+    sudo chmod +x alloff.sh
 
-Change the name of the player appropriately. It can be a local player or another player on your network.
+    sudo nano discover.sh
+
+Paste the following and save the file:
+
+    #!/bin/sh
+    gssdp-discover -t ${1} -n 3 | grep Location | sed 's/.*http:\/\///' | sed 's/:.....\/.*//'
+
+    sudo chmod +x discover.sh
+
+    sudo nano dssleep
+
+Paste the following text:
+
+    #!/bin/bash
+    nc -w 5 192.168.1.100 23 < sleep.txt
+
+    chmod +x dssleep
+
+    sudo nano sleep.txt
+
+Paste the following text and save the file:
+
+    Action Ds/Product 2 SetStandby “1"
+
+Change the name of the player appropriately (from ds.local). It can be a local player or another player on your network.
 
 You can add additional players by adding other "curl" lines.
 
-### 9. Use IFTTT to control your players
+### 10. Use IFTTT to control your players
 
 Since Particle supports IFTTT, you can now automate the operation of your players. You can use the Life360 Channel to switch off all players when the last member of the family leaves the house. You will never have to worry about leaving your equipment on when you are not at home.
 
