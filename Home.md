@@ -65,7 +65,7 @@ Install some software:
 
 Run the following application and find the UUID of your DS:
 
-   gossip-discover
+   gssdp-discover
 
 Copy the UUID and use it in the following step instead of <uuid>
 
