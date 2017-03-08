@@ -1,11 +1,9 @@
 Welcome to the PiDSController wiki!
 
-This controller will allow you to control the openHome java DS player, from the web and link it to IFTTT.
-
-**Support for Linn DS players will be added later.**
+This controller will allow you to control the openHome java DS player as well as any Linn DS player from the web and link it to IFTTT.
 
 Hardware: preferably a Raspberry Pi 3 with a wired ethernet connection
-An iPhone of Android device to control the Raspberry Pi
+An iPhone or Android device to control the Raspberry Pi
 Steps:
 
 ### 1. Install Debian light
