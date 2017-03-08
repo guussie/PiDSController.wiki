@@ -103,7 +103,7 @@ Paste the following and save the file:
 Paste the following text:
 
     #!/bin/bash
-    nc -w 5 192.168.1.100 23 < sleep.txt
+    nc -w 5 192.168.1.100 23 < /home/pi/sleep.txt
 
     chmod +x dssleep
 
