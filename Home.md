@@ -87,6 +87,7 @@ Make the file executable:
 
     sudo chmod +x alloff.sh
 
+
     sudo nano discover.sh
 
 Paste the following and save the file:
