@@ -81,7 +81,7 @@ Paste the following code and save the file:
     
     curl -m 4 http://ds.local:80/myapp/mediaplayer/setStandbyMode?value=true
 
-    ${SCRIPTS}/dssleep ${DS}
+    nc -w 5 $DS 23 < home/pi/sleep.txt
     
 Make the file executable:
 
@@ -95,17 +95,6 @@ Paste the following and save the file:
     gssdp-discover -t ${1} -n 3 | grep Location | sed 's/.*http:\/\///' | sed 's/:.....\/.*//'
 
     sudo chmod +x discover.sh
-
-    sudo nano dssleep
-
-Paste the following text:
-
-    #!/bin/bash
-    nc -w 5 192.168.1.100 23 < /home/pi/sleep.txt
-
-    chmod +x dssleep
-
-    sudo nano sleep.txt
 
 Paste the following text and save the file:
 
