@@ -111,5 +111,5 @@ You can add additional players by adding other "curl" lines.
 
 Since Particle supports IFTTT, you can now automate the operation of your players. You can use the Life360 Channel to switch off all players when the last member of the family leaves the house. You will never have to worry about leaving your equipment on when you are not at home.
 
-You van also clears an IFTTT Button that will make all players sleep.
+You van also create an IFTTT Button that will make all players sleep.
  
