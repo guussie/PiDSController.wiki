@@ -4,6 +4,7 @@ This controller will allow you to control the openHome java DS player as well as
 
 Hardware: preferably a Raspberry Pi 3 with a wired ethernet connection
 An iPhone or Android device to control the Raspberry Pi
+
 Steps:
 
 ### 1. Install Debian light
