@@ -56,7 +56,7 @@ Steps:
 
 You can add additional players by simply adding additional functions in the above file. Make sure you understand the rules for programming the Particle Firmware. If your code does not compile, refer to the Particle web site. No support will be given in this Wiki.
 
-###9. ssh into your Raspberry Pi and perform the following steps
+### 9. ssh into your Raspberry Pi and perform the following steps
 
 Install some software:
 
